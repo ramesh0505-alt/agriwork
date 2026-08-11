@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { AlertTriangle, RefreshCw, CheckCircle2, Image as ImageIcon } from 'lucide-react';
+import { motion } from 'framer-motion';
 import type { CropDiagnosis, Language, VisibleSymptom } from '../types';
 import { translations } from '../services/translations';
 
@@ -22,7 +23,29 @@ export const DiagnosisResultCard: React.FC<DiagnosisResultCardProps> = ({
   );
   const [imageError, setImageError] = useState(false);
 
-  const confidencePct = Math.round(diagnosis.confidence * 100);
+  // Confidence Count-up Interpolation
+  const [confidenceCount, setConfidenceCount] = useState(0);
+  const targetConfidence = Math.round(diagnosis.confidence * 100);
+
+  useEffect(() => {
+    let start = 0;
+    const duration = 1000;
+    const interval = 20;
+    const step = (targetConfidence / (duration / interval));
+
+    const timer = setInterval(() => {
+      start += step;
+      if (start >= targetConfidence) {
+        setConfidenceCount(targetConfidence);
+        clearInterval(timer);
+      } else {
+        setConfidenceCount(Math.floor(start));
+      }
+    }, interval);
+
+    return () => clearInterval(timer);
+  }, [targetConfidence]);
+
   const isLowConfidence = diagnosis.confidence < 0.70;
 
   const severityColors = {
@@ -33,7 +56,12 @@ export const DiagnosisResultCard: React.FC<DiagnosisResultCardProps> = ({
   };
 
   return (
-    <div className="glass-panel rounded-3xl p-6 sm:p-8 shadow-xl border border-[#182019]/15">
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5 }}
+      className="glass-panel rounded-3xl p-6 sm:p-8 shadow-xl border border-[#182019]/15"
+    >
       
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#182019]/10 gap-3">
@@ -86,7 +114,10 @@ export const DiagnosisResultCard: React.FC<DiagnosisResultCardProps> = ({
               <p className="text-[11px] text-[#D7D2C6]/70">Symptom pin coordinates recorded.</p>
             </div>
           ) : (
-            <img
+            <motion.img
+              initial={{ scale: 0.96 }}
+              animate={{ scale: 1 }}
+              transition={{ duration: 0.5 }}
               src={imageSrc}
               alt="Diagnostic leaf signal overlay"
               onError={() => setImageError(true)}
@@ -99,12 +130,16 @@ export const DiagnosisResultCard: React.FC<DiagnosisResultCardProps> = ({
             if (sym.xPercentage === undefined || sym.yPercentage === undefined) return null;
             const isSelected = selectedSymptom?.id === sym.id;
             return (
-              <button
+              <motion.button
                 key={sym.id}
+                initial={{ scale: 0 }}
+                animate={{ scale: isSelected ? 1.25 : 1 }}
+                whileHover={{ scale: 1.3 }}
+                whileTap={{ scale: 0.9 }}
                 onClick={() => setSelectedSymptom(sym)}
                 style={{ top: `${sym.yPercentage}%`, left: `${sym.xPercentage}%` }}
                 className={`absolute transform -translate-x-1/2 -translate-y-1/2 transition-all cursor-pointer ${
-                  isSelected ? 'scale-125 z-20' : 'scale-100 z-10 opacity-85 hover:opacity-100'
+                  isSelected ? 'z-20' : 'z-10 opacity-85 hover:opacity-100'
                 }`}
                 title={sym.name}
               >
@@ -113,7 +148,7 @@ export const DiagnosisResultCard: React.FC<DiagnosisResultCardProps> = ({
                 }`}>
                   !
                 </span>
-              </button>
+              </motion.button>
             );
           })}
         </div>
@@ -132,7 +167,7 @@ export const DiagnosisResultCard: React.FC<DiagnosisResultCardProps> = ({
           <div className="flex items-center space-x-4 bg-[#10251B] p-4 rounded-2xl text-white shadow-md border border-[#164B32]">
             <div className="text-center shrink-0 pr-4 border-r border-[#164B32]">
               <span className="text-[10px] font-mono text-[#718D79] block uppercase font-bold">CONFIDENCE</span>
-              <span className="font-mono text-4xl font-black text-[#D7D2C6]">{confidencePct}%</span>
+              <span className="font-mono text-4xl font-black text-[#D7D2C6]">{confidenceCount}%</span>
             </div>
             <p className="text-xs text-[#D7D2C6]/90 font-medium leading-relaxed">
               {diagnosis.explanation}
@@ -146,8 +181,9 @@ export const DiagnosisResultCard: React.FC<DiagnosisResultCardProps> = ({
             </span>
             <div className="space-y-2">
               {diagnosis.symptoms.map((sym) => (
-                <div
+                <motion.div
                   key={sym.id}
+                  whileHover={{ x: 3 }}
                   onClick={() => setSelectedSymptom(sym)}
                   className={`p-3 rounded-xl border transition-all cursor-pointer flex items-center justify-between text-xs ${
                     selectedSymptom?.id === sym.id
@@ -160,7 +196,7 @@ export const DiagnosisResultCard: React.FC<DiagnosisResultCardProps> = ({
                     <span className="font-bold text-[#10251B]">{sym.name}</span>
                   </div>
                   <span className="text-[10px] font-mono text-[#182019]/70 font-medium">{sym.location}</span>
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>
@@ -169,6 +205,6 @@ export const DiagnosisResultCard: React.FC<DiagnosisResultCardProps> = ({
 
       </div>
 
-    </div>
+    </motion.div>
   );
 };

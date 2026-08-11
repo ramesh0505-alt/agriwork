@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Upload, Camera, RefreshCw, X, Sparkles, AlertCircle } from 'lucide-react';
+import { Upload, Camera, RefreshCw, X, Sparkles, AlertCircle, CheckCircle } from 'lucide-react';
+import { motion } from 'framer-motion';
 import type { FieldContext, Language } from '../types';
 import { translations } from '../services/translations';
 
@@ -57,7 +58,12 @@ export const CropScanner: React.FC<CropScannerProps> = ({
   };
 
   return (
-    <div className="glass-panel rounded-3xl p-6 sm:p-8 shadow-xl border border-[#182019]/15">
+    <motion.div
+      initial={{ opacity: 0, x: -30 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ duration: 0.5, ease: 'easeOut' }}
+      className="glass-panel rounded-3xl p-6 sm:p-8 shadow-xl border border-[#182019]/15"
+    >
       
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
@@ -77,7 +83,8 @@ export const CropScanner: React.FC<CropScannerProps> = ({
       </div>
 
       {/* Main Image Upload Box / Hero Leaf Scanner */}
-      <div
+      <motion.div
+        whileHover={{ scale: selectedImage ? 1 : 1.008 }}
         onDragOver={(e) => { e.preventDefault(); setIsDragOver(true); }}
         onDragLeave={() => setIsDragOver(false)}
         onDrop={(e) => {
@@ -86,7 +93,7 @@ export const CropScanner: React.FC<CropScannerProps> = ({
           if (e.dataTransfer.files?.[0]) handleFileUpload(e.dataTransfer.files[0]);
         }}
         className={`relative min-h-[320px] sm:min-h-[380px] rounded-2xl border-2 border-dashed transition-all duration-300 flex flex-col items-center justify-center overflow-hidden bg-[#10251B] ${
-          isDragOver ? 'border-[#267044] bg-[#164B32]/80 scale-[0.99]' : 'border-[#718D79]/40'
+          isDragOver ? 'border-[#267044] bg-[#164B32]/80 scale-[1.015]' : 'border-[#718D79]/40'
         }`}
       >
         {selectedImage ? (
@@ -105,27 +112,34 @@ export const CropScanner: React.FC<CropScannerProps> = ({
                 </p>
               </div>
             ) : (
-              <img
+              <motion.img
+                initial={{ opacity: 0, scale: 0.94 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.4 }}
                 src={selectedImage}
                 alt="Crop leaf field signal"
                 onError={() => setImageLoadError(true)}
-                className="max-h-[360px] w-full object-contain p-3"
+                className="max-h-[360px] w-full object-contain p-3 transition-transform duration-300 group-hover:scale-[1.025]"
               />
             )}
             
             {/* Technical Scan Overlay & Scanning Laser Line */}
             <div className="absolute top-4 left-4 z-20 flex items-center space-x-2 bg-[#10251B]/90 backdrop-blur-md px-3 py-1.5 rounded-xl border border-[#718D79]/60 text-xs font-mono text-[#D7D2C6]">
               <span className="w-2.5 h-2.5 rounded-full bg-[#267044] animate-ping" />
-              <span>FIELD SIGNAL ACTIVE</span>
+              <span className="font-bold text-white uppercase">FIELD SIGNAL ACTIVE</span>
             </div>
 
             {isAnalyzing && (
               <div className="absolute inset-0 overflow-hidden pointer-events-none z-30">
                 <div className="absolute w-full h-1 scanner-overlay animate-scan" />
-                <div className="absolute inset-0 bg-[#267044]/15 animate-pulse-subtle" />
+                <div className="absolute inset-0 bg-[#267044]/15 animate-pulse" />
                 
                 {/* Progressive Scan Telemetry */}
-                <div className="absolute bottom-6 left-6 right-6 glass-panel-dark p-4 rounded-xl font-mono text-xs text-[#D7D2C6] space-y-1.5 border border-[#164B32]/50">
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="absolute bottom-6 left-6 right-6 glass-panel-dark p-4 rounded-xl font-mono text-xs text-[#D7D2C6] space-y-1.5 border border-[#164B32]/50"
+                >
                   <div className="flex justify-between items-center text-[#267044] font-bold">
                     <span>IMAGE QUALITY</span>
                     <span>✓ OPTIMAL</span>
@@ -138,13 +152,15 @@ export const CropScanner: React.FC<CropScannerProps> = ({
                     <span>PATHOLOGY SYMPTOMS</span>
                     <span>... ANALYZING LESIONS</span>
                   </div>
-                </div>
+                </motion.div>
               </div>
             )}
 
             {/* Remove / Replace Image Button */}
             {!isAnalyzing && (
-              <button
+              <motion.button
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.9 }}
                 onClick={() => {
                   onImageSelected('');
                   setImageLoadError(false);
@@ -153,14 +169,18 @@ export const CropScanner: React.FC<CropScannerProps> = ({
                 title="Remove leaf signal"
               >
                 <X className="w-4 h-4" />
-              </button>
+              </motion.button>
             )}
           </div>
         ) : (
           <div className="p-8 text-center max-w-md space-y-4">
-            <div className="w-16 h-16 rounded-2xl bg-[#164B32]/80 text-[#718D79] mx-auto flex items-center justify-center shadow-inner border border-[#718D79]/60">
-              <Upload className="w-8 h-8 stroke-[1.8]" />
-            </div>
+            <motion.div
+              animate={{ y: [0, -4, 0] }}
+              transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+              className="w-16 h-16 rounded-2xl bg-[#164B32]/80 text-[#718D79] mx-auto flex items-center justify-center shadow-inner border border-[#718D79]/60"
+            >
+              <Upload className="w-8 h-8 stroke-[1.8] text-[#267044]" />
+            </motion.div>
             <div>
               <p className="font-display font-bold text-white text-lg uppercase tracking-wide">
                 {t.dragDrop}
@@ -170,7 +190,7 @@ export const CropScanner: React.FC<CropScannerProps> = ({
               </p>
             </div>
 
-            <label className="inline-flex items-center space-x-2 bg-[#267044] hover:bg-[#164B32] text-white text-xs font-mono font-bold uppercase tracking-wider px-5 py-3 rounded-xl cursor-pointer shadow-lg transition-all hover:scale-105">
+            <label className="inline-flex items-center space-x-2 bg-[#267044] hover:bg-[#164B32] text-white text-xs font-mono font-bold uppercase tracking-wider px-5 py-3 rounded-xl cursor-pointer shadow-lg transition-all hover:scale-105 active:scale-95">
               <Camera className="w-4 h-4 text-white" />
               <span>SELECT FILE OR USE CAMERA</span>
               <input
@@ -182,7 +202,7 @@ export const CropScanner: React.FC<CropScannerProps> = ({
             </label>
           </div>
         )}
-      </div>
+      </motion.div>
 
       {/* Sample Leaf Signals Quick Picker */}
       {!selectedImage && (
@@ -192,32 +212,45 @@ export const CropScanner: React.FC<CropScannerProps> = ({
             <span>SAMPLE LEAF SIGNALS FOR IMMEDIATE SCAN:</span>
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            {SAMPLE_LEAF_IMAGES.map((sample, idx) => (
-              <button
-                key={idx}
-                onClick={() => {
-                  setImageLoadError(false);
-                  onImageSelected(sample.url);
-                  onContextChange({ ...fieldContext, cropType: sample.crop });
-                }}
-                className="group rounded-xl overflow-hidden border border-[#182019]/15 hover:border-[#267044] text-left transition-all bg-white shadow-xs hover:shadow-md cursor-pointer"
-              >
-                <div className="h-16 bg-[#10251B] relative overflow-hidden">
-                  <img
-                    src={sample.url}
-                    alt={sample.label}
-                    onError={(e) => {
-                      (e.target as HTMLElement).style.display = 'none';
-                    }}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                  <div className="absolute inset-0 bg-[#10251B]/20 group-hover:bg-transparent transition-colors" />
-                </div>
-                <div className="p-2 bg-[#F3F0E7]">
-                  <p className="text-[11px] font-bold text-[#10251B] truncate">{sample.label}</p>
-                </div>
-              </button>
-            ))}
+            {SAMPLE_LEAF_IMAGES.map((sample, idx) => {
+              const isSelected = fieldContext.cropType === sample.crop;
+              return (
+                <motion.button
+                  key={idx}
+                  whileHover={{ scale: 1.04, y: -2 }}
+                  whileTap={{ scale: 0.97 }}
+                  onClick={() => {
+                    setImageLoadError(false);
+                    onImageSelected(sample.url);
+                    onContextChange({ ...fieldContext, cropType: sample.crop });
+                  }}
+                  className={`group rounded-xl overflow-hidden border text-left transition-all bg-white shadow-xs cursor-pointer ${
+                    isSelected ? 'border-[#267044] ring-2 ring-[#267044]/30' : 'border-[#182019]/15 hover:border-[#267044]'
+                  }`}
+                >
+                  <div className="h-16 bg-[#10251B] relative overflow-hidden">
+                    <img
+                      src={sample.url}
+                      alt={sample.label}
+                      onError={(e) => {
+                        (e.target as HTMLElement).style.display = 'none';
+                      }}
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                    />
+                    <div className="absolute inset-0 bg-[#10251B]/20 group-hover:bg-transparent transition-colors" />
+                    {isSelected && (
+                      <div className="absolute top-2 right-2 bg-[#267044] text-white px-2 py-0.5 rounded text-[9px] font-mono font-bold flex items-center space-x-1">
+                        <CheckCircle className="w-3 h-3" />
+                        <span>SELECTED</span>
+                      </div>
+                    )}
+                  </div>
+                  <div className="p-2 bg-[#F3F0E7]">
+                    <p className="text-[11px] font-bold text-[#10251B] truncate">{sample.label}</p>
+                  </div>
+                </motion.button>
+              );
+            })}
           </div>
         </div>
       )}
@@ -273,19 +306,21 @@ export const CropScanner: React.FC<CropScannerProps> = ({
 
       {/* Primary Scan & Decision Engine Action Button */}
       <div className="mt-7">
-        <button
+        <motion.button
+          whileHover={{ scale: !selectedImage || isAnalyzing ? 1 : 1.015, y: -2 }}
+          whileTap={{ scale: !selectedImage || isAnalyzing ? 1 : 0.97 }}
           onClick={onRunAnalysis}
           disabled={!selectedImage || isAnalyzing}
           className={`w-full py-4 px-8 rounded-2xl font-mono font-bold text-xs tracking-wider uppercase flex items-center justify-center space-x-3 transition-all shadow-lg ${
             !selectedImage || isAnalyzing
               ? 'bg-[#182019]/30 text-[#182019]/50 cursor-not-allowed shadow-none'
-              : 'bg-[#10251B] hover:bg-[#164B32] text-white hover:shadow-xl active:scale-[0.99] cursor-pointer'
+              : 'bg-[#10251B] hover:bg-[#164B32] text-white hover:shadow-xl cursor-pointer'
           }`}
         >
           {isAnalyzing ? (
             <>
               <RefreshCw className="w-4 h-4 animate-spin text-[#718D79]" />
-              <span>RUNNING VISION AI & ACTION ENGINE...</span>
+              <span>ANALYZING FIELD SIGNAL & ACTION ENGINE...</span>
             </>
           ) : (
             <>
@@ -293,9 +328,9 @@ export const CropScanner: React.FC<CropScannerProps> = ({
               <span>RUN LIVE FIELD PATHOLOGY SCAN</span>
             </>
           )}
-        </button>
+        </motion.button>
       </div>
 
-    </div>
+    </motion.div>
   );
 };
