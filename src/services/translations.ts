@@ -1,0 +1,43 @@
+import type { Language } from '../types';
+
+export const translations: Record<Language, Record<string, string>> = {
+  en: {
+    appTitle: 'KRISHI-SHIELD',
+    tagline: 'Know Your Crop. Know Your Next Move.',
+    analyzeFieldBtn: 'ANALYZE FIELD →',
+    history: 'Field Journal',
+    dragDrop: 'DROP LEAF SIGNAL IMAGE OR CLICK TO UPLOAD',
+    cropContext: 'Crop Type',
+    growthStage: 'Growth Stage',
+    recentRainfall: 'Recent Irrigation / Rain',
+    retakePhoto: 'Retake Photo',
+    lowConfidenceWarning: 'Low AI confidence (<70%). Inspect leaf closely or retake photo under clear lighting.',
+    disclaimer: 'Decision-support instrument only. Consult local agricultural extension board guidelines before chemical intervention.',
+  },
+  te: {
+    appTitle: 'కృషి-షీల్డ్',
+    tagline: 'మీ పంటను తెలుసుకోండి. మీ తదుపరి అడుగు వేయండి.',
+    analyzeFieldBtn: 'పొలం స్కాన్ చేయండి →',
+    history: 'జర్నల్',
+    dragDrop: 'ఆకు ఫోటోను అప్‌లోడ్ చేయండి',
+    cropContext: 'పంట రకం',
+    growthStage: 'ఎదుగుదల దశ',
+    recentRainfall: 'ఇటీవలి నీటిపారుదల / వర్షం',
+    retakePhoto: 'మళ్ళీ ఫోటో తీయండి',
+    lowConfidenceWarning: 'తక్కువ నిశ్చయత (<70%). స్పష్టమైన వెలుతురులో మళ్ళీ ఫోటో తీయండి.',
+    disclaimer: 'నిర్ణయ మద్దతు వ్యవస్థ మాత్రమే. మందుల పిచికారీకి ముందు స్థానిక వ్యవసాయ అధికారి ఉచిత సలహా తీసుకోండి.',
+  },
+  hi: {
+    appTitle: 'कृषि-शील्ड',
+    tagline: 'अपनी फसल जानें। अपना अगला कदम उठाएं।',
+    analyzeFieldBtn: 'खेत का विश्लेषण करें →',
+    history: 'पत्रिका',
+    dragDrop: 'पत्ती का चित्र अपलोड करें',
+    cropContext: 'फसल का प्रकार',
+    growthStage: 'विकास का चरण',
+    recentRainfall: 'हाल ही में सिंचाई / वर्षा',
+    retakePhoto: 'पुनः फोटो लें',
+    lowConfidenceWarning: 'कम सटीकता (<70%)। कृपया स्पष्ट प्रकाश में पुनः चित्र लें।',
+    disclaimer: 'केवल निर्णय सहायता प्रणाली। रासायनिक छिड़काव से पूर्व स्थानीय कृषि सलाहकार से परामर्श लें।',
+  },
+};
