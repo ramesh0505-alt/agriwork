@@ -1,32 +1,39 @@
-# React + TypeScript + Vite
+# Krishi Shield
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A crop monitoring and farmer advisory interface built with React and TypeScript. The application includes a crop scanner experience, diagnosis and advisory components, a field dashboard, an action-window decision module, translations, and a Supabase client integration.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React 19, TypeScript, Vite
+- Supabase JavaScript client
+- Tailwind CSS, Framer Motion, and React Three Fiber
 
-## React Compiler
+## Run locally
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Create a local `.env` file with the public client configuration expected by the app:
+
+```dotenv
+VITE_SUPABASE_URL=https://your-project.supabase.co
+VITE_SUPABASE_ANON_KEY=your-anon-key
+```
+
+Then run:
+
+```bash
+npm run dev
+```
+
+Use `npm run build` for a production build, `npm run preview` to preview it, and `npm run lint` to run Oxlint. Review `supabase_schema.sql` and configure the matching Supabase project and access policies before connecting real data.
+
+## Structure
+
+- `src/components/` — field dashboard, crop scan, diagnosis, and advisory UI
+- `src/services/` — Supabase client, translations, and action-window logic
+- `src/types/` — shared domain types
+- `supabase_schema.sql` — database schema reference
+
+Treat crop guidance as informational and validate agronomic recommendations with qualified local expertise. The MIT license covers original code and documentation; it does not grant rights to third-party assets or services.
